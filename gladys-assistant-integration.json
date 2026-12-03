@@ -3,177 +3,359 @@
   "type": "device",
   "name": "Proximus",
   "description": {
-    "en": "Proximus box and TV set-top box in Belgium",
-    "fr": "Intégration Proximus (Internet Box and TV decoder) pour Gladys Assistant.",
-    "de": "Proximus (Internet Box and TV decoder)-Integration für Gladys Assistant.",
-    "es": "Integración de Proximus (Internet Box and TV decoder) para Gladys Assistant."
+    "en": "Monitor your Proximus Internet Box and TV decoder (Belgium)",
+    "fr": "Surveille votre Internet Box et décodeur TV Proximus (Belgique)",
+    "de": "Überwacht Ihre Proximus Internet Box und Ihren TV-Decoder (Belgien)",
+    "es": "Supervisa su Internet Box y decodificador de TV Proximus (Bélgica)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-proximus-internet-box-and-tv-decoder:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-proximus-internet-box-and-tv-decoder/main/cover.png",
   "categories": ["network", "multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Gladys checks every minute that your Internet Box and TV decoder answer on your home network. Nothing leaves your home.",
+        "fr": "Gladys vérifie chaque minute que votre Internet Box et votre décodeur TV répondent sur le réseau local. Rien ne sort de chez vous.",
+        "de": "Gladys prüft jede Minute, ob Ihre Internet Box und Ihr TV-Decoder im Heimnetz antworten. Nichts verlässt Ihr Zuhause.",
+        "es": "Gladys comprueba cada minuto que su Internet Box y su decodificador de TV responden en la red local. Nada sale de su casa."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.proximus.be/en/personals/support/",
+          "label": {
+            "en": "Proximus support",
+            "fr": "Support Proximus",
+            "de": "Proximus-Support",
+            "es": "Soporte de Proximus"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "box_host",
+      "type": "string",
+      "label": {
+        "en": "Internet Box address",
+        "fr": "Adresse de l'Internet Box",
+        "de": "Adresse der Internet Box",
+        "es": "Dirección de la Internet Box"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "IP address or name of the Internet Box on your network.",
+        "fr": "Adresse IP ou nom de l'Internet Box sur votre réseau.",
+        "de": "IP-Adresse oder Name der Internet Box in Ihrem Netzwerk.",
+        "es": "Dirección IP o nombre de la Internet Box en su red."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.1",
+        "fr": "ex. 192.168.1.1",
+        "de": "z. B. 192.168.1.1",
+        "es": "p. ej. 192.168.1.1"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": "192.168.1.1"
     },
     {
-      "key": "longitude",
+      "key": "box_port",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Internet Box port",
+        "fr": "Port de l'Internet Box",
+        "de": "Port der Internet Box",
+        "es": "Puerto de la Internet Box"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "TCP port probed on the box (80 is its web interface).",
+        "fr": "Port TCP testé sur la box (80 = son interface web).",
+        "de": "Auf der Box geprüfter TCP-Port (80 = Weboberfläche).",
+        "es": "Puerto TCP comprobado en la caja (80 = su interfaz web)."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 80,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "decoder_host",
+      "type": "string",
+      "label": {
+        "en": "TV decoder address",
+        "fr": "Adresse du décodeur TV",
+        "de": "Adresse des TV-Decoders",
+        "es": "Dirección del decodificador de TV"
+      },
+      "description": {
+        "en": "IP address of the decoder (see your box's device list). Leave empty to ignore it.",
+        "fr": "Adresse IP du décodeur (voir la liste des appareils de la box). Vide = ignoré.",
+        "de": "IP-Adresse des Decoders (siehe Geräteliste der Box). Leer = ignoriert.",
+        "es": "Dirección IP del decodificador (véase la lista de dispositivos de la caja). Vacío = ignorado."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.20",
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
+      },
+      "required": false
+    },
+    {
+      "key": "decoder_port",
+      "type": "number",
+      "label": {
+        "en": "TV decoder port",
+        "fr": "Port du décodeur TV",
+        "de": "Port des TV-Decoders",
+        "es": "Puerto del decodificador de TV"
+      },
+      "description": {
+        "en": "TCP port probed on the decoder (6466 is the Android TV remote service).",
+        "fr": "Port TCP testé sur le décodeur (6466 = service télécommande Android TV).",
+        "de": "Auf dem Decoder geprüfter TCP-Port (6466 = Android-TV-Fernbedienung).",
+        "es": "Puerto TCP comprobado en el decodificador (6466 = servicio de mando Android TV)."
+      },
+      "required": false,
+      "default": 6466,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "probe_timeout",
+      "type": "number",
+      "label": {
+        "en": "Timeout (s)",
+        "fr": "Délai d'attente (s)",
+        "de": "Zeitlimit (s)",
+        "es": "Tiempo de espera (s)"
+      },
+      "description": {
+        "en": "Seconds to wait for an answer before declaring a device offline.",
+        "fr": "Secondes d'attente avant de déclarer un appareil hors ligne.",
+        "de": "Sekunden Wartezeit, bevor ein Gerät als offline gilt.",
+        "es": "Segundos de espera antes de declarar un dispositivo sin conexión."
+      },
+      "required": false,
+      "default": 3,
+      "min": 1,
+      "max": 30
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Check interval (s)",
+        "fr": "Intervalle de vérification (s)",
+        "de": "Prüfintervall (s)",
+        "es": "Intervalo de comprobación (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the devices are probed, in seconds (one minute minimum).",
+        "fr": "Fréquence de vérification des appareils, en secondes (une minute minimum).",
+        "de": "Wie oft die Geräte geprüft werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de comprobación de los dispositivos, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "device_offline",
+      "label": {
+        "en": "Device went offline",
+        "fr": "Appareil hors ligne",
+        "de": "Gerät offline",
+        "es": "Dispositivo sin conexión"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The Internet Box or TV decoder stopped answering.",
+        "fr": "L'Internet Box ou le décodeur TV ne répond plus.",
+        "de": "Internet Box oder TV-Decoder antwortet nicht mehr.",
+        "es": "La Internet Box o el decodificador de TV ya no responde."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device identifier",
+            "fr": "Identifiant de l'appareil",
+            "de": "Geräte-ID",
+            "es": "Identificador del dispositivo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_online",
+      "label": {
+        "en": "Device back online",
+        "fr": "Appareil de retour en ligne",
+        "de": "Gerät wieder online",
+        "es": "Dispositivo de nuevo en línea"
+      },
+      "description": {
+        "en": "The Internet Box or TV decoder answers again.",
+        "fr": "L'Internet Box ou le décodeur TV répond de nouveau.",
+        "de": "Internet Box oder TV-Decoder antwortet wieder.",
+        "es": "La Internet Box o el decodificador de TV vuelve a responder."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device identifier",
+            "fr": "Identifiant de l'appareil",
+            "de": "Geräte-ID",
+            "es": "Identificador del dispositivo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "check_now",
+      "label": {
+        "en": "Check the connection now",
+        "fr": "Vérifier la connexion maintenant",
+        "de": "Verbindung jetzt prüfen",
+        "es": "Comprobar la conexión ahora"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Probe the Internet Box and TV decoder right away.",
+        "fr": "Teste tout de suite l'Internet Box et le décodeur TV.",
+        "de": "Prüft Internet Box und TV-Decoder sofort.",
+        "es": "Comprueba de inmediato la Internet Box y el decodificador de TV."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Device (all if empty)",
+            "fr": "Appareil (tous si vide)",
+            "de": "Gerät (leer = alle)",
+            "es": "Dispositivo (todos si vacío)"
+          },
+          "required": false
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "online",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "All answering",
+            "fr": "Tous répondent",
+            "de": "Alle antworten",
+            "es": "Todos responden"
+          }
+        },
+        {
+          "key": "latency_ms",
+          "type": "number",
+          "label": {
+            "en": "Slowest latency (ms)",
+            "fr": "Latence la plus lente (ms)",
+            "de": "Höchste Latenz (ms)",
+            "es": "Latencia más lenta (ms)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "proximus_status",
+      "label": {
+        "en": "Proximus status",
+        "fr": "État Proximus",
+        "de": "Proximus-Status",
+        "es": "Estado de Proximus"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Online state and latency of the Internet Box and TV decoder.",
+        "fr": "État en ligne et latence de l'Internet Box et du décodeur TV.",
+        "de": "Online-Status und Latenz von Internet Box und TV-Decoder.",
+        "es": "Estado en línea y latencia de la Internet Box y del decodificador."
+      },
+      "icon": "wifi",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["BE"]
 }

@@ -30,7 +30,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = ['test_connection'];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -201,4 +201,24 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('a local-only Belgian service declares its transport, country and languages', () => {
+  assert.deepEqual(manifest.transports, ['local']);
+  assert.deepEqual(manifest.countries, ['BE']);
+  // `countries` needs a core that knows the field.
+  assert.ok(isAtLeast(minGladysVersion(), [5, 3, 0]), 'countries requires gladys >= 5.3.0');
+  // Every multi-language text carries en, fr, de and es.
+  const check = (node, path) => {
+    if (Array.isArray(node)) return node.forEach((n, i) => check(n, `${path}[${i}]`));
+    if (node === null || typeof node !== 'object') return;
+    if ('en' in node) {
+      for (const lang of ['en', 'fr', 'de', 'es']) {
+        assert.ok(node[lang], `${path}.${lang} is missing`);
+      }
+      return;
+    }
+    for (const [k, v] of Object.entries(node)) check(v, `${path}.${k}`);
+  };
+  check(manifest, 'manifest');
 });
