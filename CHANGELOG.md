@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - Local monitoring of the Proximus Internet Box and TV decoder (Belgium): online and latency sensors, TCP reachability probe, no cloud.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather provider, demo scene entries and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-proximus-internet-box-and-tv-decoder/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-proximus-internet-box-and-tv-decoder/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-proximus-internet-box-and-tv-decoder/releases/tag/v1.1.0
