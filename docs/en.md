@@ -1,20 +1,34 @@
 # Proximus
 
-Proximus box and TV set-top box in Belgium
+Monitor your Proximus Internet Box and TV decoder (Belgium) from Gladys.
+
+## What it does
+
+The integration checks, from your home network, that the **Internet Box** and the **TV decoder** answer. Nothing leaves your home: no account, no cloud. It opens a TCP connection to each device and measures the response time. Proximus offers no public API for these devices, so remote control of the decoder (channels, volume) is **not** supported.
 
 ## Installation
 
 1. In Gladys, open **Integrations**, then the external integrations store.
 2. Search for **Proximus** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+3. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+- **Internet Box address / port**: `192.168.1.1` and `80` by default.
+- **TV decoder address / port**: the decoder's IP (see your box's device list; reserve it in the box so it does not change). Port `6466` is the Android TV remote service. A decoder in deep standby may show as offline.
+- **Timeout** and **check interval** (one minute minimum).
 
-## Usage
+Use **Test the connection** to verify your settings.
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+## Devices
+
+Each monitored device has an **online** sensor and a **latency** sensor (ms), with history.
+
+## Scenes and dashboards
+
+- Triggers: **Device went offline** and **Device back online** (filter by device; variables `name` and `device`). Nothing fires at startup.
+- Action: **Check the connection now** (outputs `online` and `latency_ms`).
+- Widget **Proximus status**: state, latency and a _Check now_ button.
 
 ## Help
 

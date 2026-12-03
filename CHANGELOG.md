@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Proximus integration, created from the Gladys JavaScript template.
+- Local monitoring of the Proximus Internet Box and TV decoder (Belgium): online and latency sensors, TCP reachability probe, no cloud.
+- Scene triggers `device_offline` and `device_online`, scene action `check_now`, dashboard widget `proximus_status`, "Test the connection" button.
+- Manifest texts, documentation and messages in English, French, German and Spanish; `countries: BE`, `transports: local`.
+- Cover image drawn for the integration.
+
+### Removed
+
+- The template's demo devices, weather provider, demo scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-proximus-internet-box-and-tv-decoder/commits/main
